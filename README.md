@@ -8,7 +8,7 @@
 Tanpa watermark. Tanpa akun. Berkasmu tetap di perangkatmu.
 No watermark. No account needed. Your files stay on your device.
 
-[📦 Download](#-download) • [⚡ Highlights](#-highlights) • [✨ Showcase](#-showcase) • [📋 Features](#-features) • [🧵 How it works](#-how-it-works) • [❓ FAQ](#-faq) • [💬 Community](#-community) • [💖 Donate](#-support-tucpac)
+[📱💻 Install cepat](#-install-cepat) • [⚡ Highlights](#-highlights) • [✨ Showcase](#-showcase) • [📋 Features](#-features) • [🧵 How it works](#-how-it-works) • [❓ FAQ](#-faq) • [💬 Community](#-community) • [💖 Donate](#-support-tucpac)
 
 [![License: GPL-3.0](https://img.shields.io/github/license/Alkhasyyatulloh/tucpac?color=D73A49)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Alkhasyyatulloh/tucpac?color=E3B341&logo=github&logoColor=white)](https://github.com/Alkhasyyatulloh/tucpac/stargazers)
@@ -16,12 +16,67 @@ No watermark. No account needed. Your files stay on your device.
 [![Last update](https://img.shields.io/github/last-commit/Alkhasyyatulloh/tucpac?color=0E8A16)](https://github.com/Alkhasyyatulloh/tucpac/commits)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?logo=ffmpeg&logoColor=white)](https://ffmpeg.org)
-[![Platform](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)](#-download)
+[![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Android%20Termux-FCC624?logo=linux&logoColor=black)](#-install-cepat)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-FF6B35)](#-community)
 
 Bahasa Indonesia • [English](#english)
 
 > **Tucpac** adalah fork/port clean-room yang terinspirasi workflow [CanCut](https://github.com/thumanggors/cancut) karya thumanggors (GPL-3.0), editor video open source yang saat ini tersedia untuk Windows dan Android. Karena belum ada build Linux resmi, Tucpac membawa workflow edit inti yang sama ke Linux: kode ditulis ulang dari nol sebagai web UI lokal + FFmpeg, tanpa menyalin kode atau aset CanCut.
+
+## 📱💻 Install cepat
+
+Tucpac tidak punya installer/APK; jalankan langsung dari source. Cukup Python 3.10+, FFmpeg, dan Git.
+
+### 💻 PC Linux
+
+Install syaratnya dulu sesuai distro:
+
+```bash
+# Ubuntu / Debian
+sudo apt update && sudo apt install -y python3 ffmpeg git
+
+# Fedora
+sudo dnf install -y python3 ffmpeg git
+
+# Arch Linux
+sudo pacman -S --needed python ffmpeg git
+```
+
+Lalu unduh dan jalankan Tucpac:
+
+```bash
+git clone https://github.com/Alkhasyyatulloh/tucpac.git
+cd tucpac
+python3 tucpac.py jalan
+```
+
+Buka **http://127.0.0.1:8765** di browser. Impor video, susun klip di timeline, lalu tekan **Ekspor MP4**. Hasil ekspor tersimpan di folder `hasil/`. Tekan `Ctrl+C` di terminal untuk berhenti.
+
+### 📱 Android HP (Termux)
+
+Belum ada APK Tucpac; di HP jalankan lewat [Termux](https://termux.dev) resmi. Install Termux dari **F-Droid** atau [GitHub releases Termux](https://github.com/termux/termux-app/releases) — jangan pakai versi Play Store lama karena sudah tidak diperbarui.
+
+Buka Termux, lalu jalankan:
+
+```bash
+pkg update
+pkg install python ffmpeg git
+git clone https://github.com/Alkhasyyatulloh/tucpac.git
+cd tucpac
+python tucpac.py jalan
+```
+
+Buka **http://127.0.0.1:8765** di browser HP yang sama. Biarkan Termux tetap berjalan selama mengedit/ekspor.
+
+Catatan jujur di HP:
+
+- Ekspor di HP lebih lambat daripada PC, apalagi video panjang/resolusi besar; mulai dari klip pendek dulu.
+- Hasil ekspor tersimpan di folder `hasil/` di dalam folder `tucpac` Termux.
+- Bila ingin mengambil video dari penyimpanan HP atau menyimpan hasil ke galeri, jalankan `termux-setup-storage` sekali dan izinkan akses penyimpanan, lalu salin berkas dari/ke `~/storage/shared/`.
+
+### 🪟 Windows
+
+Tucpac fokus Linux dan Android lewat Termux. Di Windows, pakai editor asalnya, [CanCut](https://github.com/thumanggors/cancut), yang menyediakan installer Windows dan APK Android resmi.
 
 ## ⚡ Highlights
 
@@ -93,7 +148,7 @@ Format `--klip file[:mulai[:akhir]]` dalam detik; ulangi `--klip` untuk menggabu
 | 🤖 **Otomasi** | CLI ekspor untuk pipeline konten dan skrip |
 | 🔒 **Privasi** | Server hanya bind ke `127.0.0.1`; berkas tidak pernah meninggalkan perangkat |
 
-**Belum ada / roadmap:** efek, filter, dan transisi; subtitle otomatis (speech-to-text); hapus latar tanpa green screen; musik dan efek suara bawaan; text-to-speech; Agent AI; keyframe dan kurva kecepatan; build Windows/macOS/Android. Fitur-fitur itu ada di CanCut Windows/Android; di Tucpac masih rencana dan kontribusi sangat diterima.
+**Belum ada / roadmap:** efek, filter, dan transisi; subtitle otomatis (speech-to-text); hapus latar tanpa green screen; musik dan efek suara bawaan; text-to-speech; Agent AI; keyframe dan kurva kecepatan; installer Windows/macOS dan APK Android (Android saat ini lewat Termux). Fitur-fitur itu ada di CanCut Windows/Android; di Tucpac masih rencana dan kontribusi sangat diterima.
 
 ## 🧵 How it works
 
